@@ -30,6 +30,26 @@ export default function ChallanPrint() {
   const vehicleTitle = vehicle ? `${vehicle.make} ${vehicle.model}`.toUpperCase() : 'VEHICLE';
   const b = trip.breakdown;
 
+  const waLines = [
+    `*${company.name} — Trip Challan*`,
+    `S. No.: ${trip.challanNo}`,
+    `Date: ${fmtDotDate(trip.date)}`,
+    `Customer: ${customer?.name ?? 'Customer'}`,
+    `Vehicle: ${vehicleTitle}`,
+    `Route: ${trip.stops.join(' → ')}`,
+  ];
+  if (showBreakdown) {
+    waLines.push(`Base rate: ${money(b.baseRate)}`);
+    if (b.mode === 'km' || b.mode === 'both') {
+      waLines.push(`Distance: ${b.actualKm} km (extra ${b.extraKm} km: ${money(b.extraKmCharge)})`);
+    }
+    if (b.mode === 'hourly' || b.mode === 'both') {
+      waLines.push(`Duration: ${b.actualHours} hr (extra ${b.extraHours} hr: ${money(b.extraHourCharge)})`);
+    }
+  }
+  waLines.push(`*Amount: Rs.${formattedTotal}*`);
+  const waHref = `https://wa.me/?text=${encodeURIComponent(waLines.join('\n'))}`;
+
   return (
     <div className="print-page-wrap">
       <div className="print-toolbar no-print">
@@ -42,9 +62,14 @@ export default function ChallanPrint() {
           />
           Show charge breakdown
         </label>
-        <button type="button" className="primary" onClick={() => window.print()}>
-          Print / Save PDF
-        </button>
+        <div className="row">
+          <a className="button" target="_blank" rel="noreferrer" href={waHref}>
+            Share on WhatsApp
+          </a>
+          <button type="button" className="primary" onClick={() => window.print()}>
+            Print / Save PDF
+          </button>
+        </div>
       </div>
 
       <article className="doc-sheet challan-sheet">

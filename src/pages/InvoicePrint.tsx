@@ -27,13 +27,34 @@ export default function InvoicePrint() {
   const addressLines = (customer?.address ?? '').split('\n').filter(Boolean);
   const periodBanner = `${invoice.unitLabel ? `${invoice.unitLabel} ` : ''}(${fmtDotDate(invoice.periodFrom)} - ${fmtDotDate(invoice.periodTo)})`;
 
+  const waLines = [
+    `*${data.company.name} — Bill #${invoice.billNo}*`,
+    `Date: ${fmtDotDate(invoice.date)}`,
+    `To: M/s. ${customer?.name ?? 'Customer'}`,
+    customer?.gstin ? `GSTIN: ${customer.gstin}` : '',
+    `Vehicle: ${invoice.vehicleLabel}`,
+    `Period: ${periodBanner}`,
+    '',
+    ...trips.map((t, idx) => `${idx + 1}. ${fmtShortDate(t.date)} | ${t.challanNo} | Rs.${t.total.toFixed(2)}`),
+    '',
+    `*TOTAL: Rs.${grandTotal.toFixed(2)}*`,
+    `(${words})`,
+    invoice.rcmText || data.company.rcmText,
+  ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
+  const waHref = `https://wa.me/?text=${encodeURIComponent(waLines.join('\n'))}`;
+
   return (
     <div className="print-page-wrap">
       <div className="print-toolbar no-print">
         <Link className="button" to="/invoices">Back to Invoices</Link>
-        <button type="button" className="primary" onClick={() => window.print()}>
-          Print / Save PDF
-        </button>
+        <div className="row">
+          <a className="button" target="_blank" rel="noreferrer" href={waHref}>
+            Share on WhatsApp
+          </a>
+          <button type="button" className="primary" onClick={() => window.print()}>
+            Print / Save PDF
+          </button>
+        </div>
       </div>
 
       <Letterhead company={data.company}>
