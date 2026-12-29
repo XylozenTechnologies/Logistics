@@ -41,6 +41,7 @@ export async function shareElementAsPdf(
         innerSheet.style.margin = '0';
       }
       doc.body.style.background = '#ffffff';
+      doc.body.classList.add('pdf-capture');
     },
   });
 
