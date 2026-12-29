@@ -25,6 +25,9 @@ export async function shareElementAsPdf(
     // Always lay out at full desktop/A4 width even when triggered from a mobile phone.
     windowWidth: 1200,
     onclone: (doc, clonedEl) => {
+      clonedEl.style.position = 'static';
+      clonedEl.style.left = '0';
+      clonedEl.style.top = '0';
       clonedEl.style.width = '794px';
       clonedEl.style.maxWidth = 'none';
       clonedEl.style.minHeight = '1123px';

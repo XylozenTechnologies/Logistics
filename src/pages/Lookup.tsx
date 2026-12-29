@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { amountInWords, fmtDotDate } from '../billing';
+import { Letterhead } from '../components/Letterhead';
+import { shareElementAsPdf } from '../lib/sharePdf';
 import { useStore } from '../store';
 import { BASIS_LABEL, currentRate, money, nextRate, priceText, quote, today } from '../rates';
 import { fmtDate } from '../ui';
@@ -12,6 +15,8 @@ export default function Lookup() {
   const [on, setOn] = useState(today());
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState('');
+  const [sharing, setSharing] = useState(false);
+  const quoteRef = useRef<HTMLDivElement>(null);
 
   const vehicles = data.vehicles.filter((v) => v.active);
   const routes = data.routes.filter((r) => r.active).sort((a, b) => a.destination.localeCompare(b.destination));
@@ -37,6 +42,27 @@ export default function Lookup() {
   const text = vehicle && route && rate && result?.ok
     ? `${route.source} to ${route.destination}\n${vehicle.make} ${vehicle.model} (${vehicle.capacityT} t)\n${BASIS_LABEL[rate.basis]}: ${priceText(rate)}\nTotal: ${money(result.total)}${rate.basis === 'trip' ? '' : ` for ${qty} ${unit}`}\nRate as on ${fmtDate(on)}`
     : '';
+
+  const handleSharePdf = async () => {
+    if (!quoteRef.current || !vehicle || !route || !result?.ok || sharing) return;
+    setSharing(true);
+    setCopied('');
+    try {
+      const slug = (s: string) => s.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const filename = `Rate-${slug(route.destination)}-${slug(vehicle.make)}-${slug(vehicle.model)}.pdf`;
+      const outcome = await shareElementAsPdf(
+        quoteRef.current,
+        filename,
+        `Rate Quote: ${route.source} to ${route.destination}`,
+        `${data.company.name} — ${route.source} to ${route.destination} (${money(result.total)})`,
+      );
+      if (outcome === 'downloaded') setCopied('PDF downloaded');
+    } catch {
+      setCopied('Could not generate PDF');
+    } finally {
+      setSharing(false);
+    }
+  };
 
   if (!vehicles.length || !routes.length)
     return <p className="empty">Add at least one <Link to="/vehicles">vehicle</Link> and one <Link to="/routes">destination</Link> to look up rates.</p>;
@@ -101,7 +127,9 @@ export default function Lookup() {
               {upcoming && <p className="warn">Changes to {priceText(upcoming)} from {fmtDate(upcoming.effectiveFrom)}.</p>}
               <div className="row">
                 <button type="button" className="primary" disabled={!text} onClick={() => navigator.clipboard.writeText(text).then(() => setCopied('Copied'), () => setCopied('Copying was blocked by the browser'))}>Copy rate</button>
-                {text && <a className="button" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(text)}`}>Share on WhatsApp</a>}
+                <button type="button" disabled={!result?.ok || sharing} onClick={handleSharePdf}>
+                  {sharing ? 'Preparing PDF…' : 'Share PDF'}
+                </button>
                 <button type="button" onClick={() => setEditing(true)}>Change rate</button>
                 <span role="status" className="muted">{copied}</span>
               </div>
@@ -131,6 +159,74 @@ export default function Lookup() {
       )}
 
       {editing && vehicle && route && <RateEditor route={route} vehicle={vehicle} onClose={() => setEditing(false)} />}
+
+      {vehicle && route && rate && result?.ok && (
+        <div ref={quoteRef} className="offscreen-pdf" aria-hidden="true">
+          <Letterhead company={data.company}>
+            <div className="inv-top-grid">
+              <div><strong>Route: {route.source} → {route.destination}</strong></div>
+              <div className="inv-meta">
+                <div>Date : {fmtDotDate(on)}</div>
+              </div>
+            </div>
+
+            <h2 className="inv-bill-title">RATE QUOTATION</h2>
+
+            <table className="inv-table quote-pdf-table">
+              <tbody>
+                <tr>
+                  <th scope="row">From</th>
+                  <td>{route.source}</td>
+                </tr>
+                <tr>
+                  <th scope="row">To</th>
+                  <td>{route.destination}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Vehicle</th>
+                  <td>{vehicle.make} {vehicle.model}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Capacity</th>
+                  <td>{vehicle.capacityT} t</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pricing Basis</th>
+                  <td>{BASIS_LABEL[rate.basis]}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Rate</th>
+                  <td>{priceText(rate)}</td>
+                </tr>
+                {rate.basis !== 'trip' && (
+                  <tr>
+                    <th scope="row">Load Quantity</th>
+                    <td>{qty} {unit}</td>
+                  </tr>
+                )}
+                <tr>
+                  <th scope="row">Effective From</th>
+                  <td>{fmtDate(rate.effectiveFrom)}</td>
+                </tr>
+                <tr className="quote-total-row">
+                  <th scope="row">TOTAL</th>
+                  <td><strong>{money(result.total)}</strong> <span className="muted">({result.working})</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p className="inv-words">({amountInWords(result.total)})</p>
+            <p className="inv-rcm">{data.company.rcmText}</p>
+            <p className="inv-thanks">Thanking You,</p>
+
+            <div className="inv-sign">
+              <div className="inv-for">For <strong>{data.company.name.toUpperCase()}</strong></div>
+              <div className="inv-sign-space" />
+              <div className="inv-sign-label">{data.company.billSignatory}</div>
+            </div>
+          </Letterhead>
+        </div>
+      )}
     </>
   );
 }
