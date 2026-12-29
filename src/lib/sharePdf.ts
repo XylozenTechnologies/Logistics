@@ -18,7 +18,7 @@ export async function shareElementAsPdf(
   ]);
 
   const canvas = await html2canvas(element, {
-    scale: 2,
+    scale: 2.5,
     useCORS: true,
     backgroundColor: '#ffffff',
     logging: false,
