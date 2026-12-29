@@ -17,24 +17,32 @@ export async function shareElementAsPdf(
     import('jspdf'),
   ]);
 
-  const prevShadow = element.style.boxShadow;
-  const innerSheet = element.querySelector<HTMLElement>('.doc-sheet');
-  const prevInnerShadow = innerSheet?.style.boxShadow ?? '';
-  element.style.boxShadow = 'none';
-  if (innerSheet) innerSheet.style.boxShadow = 'none';
-  let canvas: HTMLCanvasElement;
-  try {
-    canvas = await html2canvas(element, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: '#ffffff',
-      logging: false,
-      windowWidth: element.scrollWidth,
-    });
-  } finally {
-    element.style.boxShadow = prevShadow;
-    if (innerSheet) innerSheet.style.boxShadow = prevInnerShadow;
-  }
+  const canvas = await html2canvas(element, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#ffffff',
+    logging: false,
+    // Always lay out at full desktop/A4 width even when triggered from a mobile phone.
+    windowWidth: 1200,
+    onclone: (doc, clonedEl) => {
+      clonedEl.style.width = '794px';
+      clonedEl.style.maxWidth = 'none';
+      clonedEl.style.minHeight = '1123px';
+      clonedEl.style.boxShadow = 'none';
+      clonedEl.style.margin = '0';
+      const innerSheet = clonedEl.matches('.doc-sheet')
+        ? clonedEl
+        : clonedEl.querySelector<HTMLElement>('.doc-sheet');
+      if (innerSheet) {
+        innerSheet.style.width = '794px';
+        innerSheet.style.maxWidth = 'none';
+        innerSheet.style.minHeight = '1123px';
+        innerSheet.style.boxShadow = 'none';
+        innerSheet.style.margin = '0';
+      }
+      doc.body.style.background = '#ffffff';
+    },
+  });
 
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const pageWidth = pdf.internal.pageSize.getWidth();

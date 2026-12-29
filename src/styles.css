@@ -174,7 +174,7 @@ label > textarea { font-size: 1rem; font-weight: 400; }
 .lh-company-name { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.3rem; color: #6e2d31; letter-spacing: 0.4px; }
 .lh-meta-row { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; color: #222; margin-top: 6px; }
 .lh-body { flex: 1; padding: 16px 0 20px; }
-.lh-footer { border-top: 1.5px solid #333; padding-top: 8px; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 0.88rem; line-height: 1.45; color: #222; }
+.lh-footer { border-top: 1.5px solid #333; padding-top: 8px; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; font-weight: 700; font-size: 0.88rem; line-height: 1.45; color: #222; }
 
 /* Trip Challan (matches public/images/tripchallan.png) */
 .challan-sheet { display: flex; flex-direction: column; padding: 10mm; }
