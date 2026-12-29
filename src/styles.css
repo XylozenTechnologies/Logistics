@@ -184,82 +184,81 @@ label > textarea { font-size: 1rem; font-weight: 400; }
 .doc-sheet { width: min(210mm, 100%); min-height: 297mm; background: #fff; color: #000; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12); font-family: Arial, Helvetica, sans-serif; }
 .scm-logo { display: block; height: auto; max-width: 100%; object-fit: contain; }
 .offscreen-pdf { position: fixed; left: -9999px; top: 0; width: 794px; pointer-events: none; }
-.quote-pdf-table th { width: 35%; text-align: left; font-weight: 700; padding: 10px 14px; background: #f2f2f2; color: #000; }
-.quote-pdf-table td { padding: 10px 14px; color: #000; }
-.quote-pdf-table .quote-total-row th, .quote-pdf-table .quote-total-row td { font-size: 1.18rem; background: #ececec; color: #000; }
+.quote-pdf-table th { width: 35%; text-align: left; font-weight: 700; padding: 8px 12px; color: #000; }
+.quote-pdf-table td { padding: 8px 12px; color: #000; }
+.quote-pdf-table .quote-total-row th, .quote-pdf-table .quote-total-row td { font-size: 1.05rem; background: #f5f5f5; color: #000; }
 .quote-pdf-table .quote-total-row .muted { color: #1a1a1a; }
 
 /* Letterhead (matches public/images/letterpad.png) */
-.letterhead { display: flex; flex-direction: column; padding: 12mm 13mm 10mm; }
-.lh-header { border-bottom: 2.5px solid #000; padding-bottom: 8px; }
+.letterhead { display: flex; flex-direction: column; padding: 12mm 14mm 10mm; }
+.lh-header { border-bottom: 1.5px solid #000; padding-bottom: 6px; }
 .lh-brand-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.lh-company-name { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.6rem; color: #5a1219; letter-spacing: 0.4px; }
-.lh-meta-row { display: flex; justify-content: space-between; font-size: 1.02rem; font-weight: 700; color: #000; margin-top: 8px; }
-.lh-body { flex: 1; padding: 18px 0 22px; }
-.lh-footer { border-top: 2.5px solid #000; padding-top: 9px; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; font-weight: 700; font-size: 0.98rem; line-height: 1.5; color: #000; }
+.lh-company-name { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.3rem; color: #5a1219; letter-spacing: 0.4px; }
+.lh-meta-row { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; color: #000; margin-top: 6px; }
+.lh-body { flex: 1; padding: 16px 0 20px; }
+.lh-footer { border-top: 1.5px solid #000; padding-top: 8px; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; font-weight: 700; font-size: 0.88rem; line-height: 1.45; color: #000; }
 
 /* Trip Challan (matches public/images/tripchallan.png) */
 .challan-sheet { display: flex; flex-direction: column; padding: 10mm; }
-.ch-header { display: grid; grid-template-columns: 112px 1fr 176px; border: 1.5px solid #000; align-items: center; }
+.ch-header { display: grid; grid-template-columns: 110px 1fr 165px; border: 1px solid #000; align-items: center; }
 .ch-logo-cell { display: flex; justify-content: center; align-items: center; padding: 10px 6px; }
 .ch-title-cell { text-align: center; padding: 8px 10px; }
-.ch-company { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.35rem; color: #000; line-height: 1.1; }
-.ch-address { font-size: 0.94rem; margin-top: 4px; color: #000; font-weight: 600; }
-.ch-phone-cell { text-align: right; padding: 8px 12px; font-size: 0.96rem; line-height: 1.7; font-weight: 700; color: #000; }
-.ch-tax-bar { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #000; border-top: 0; padding: 6px 12px; font-size: 0.96rem; font-weight: 700; color: #000; background: #f2f2f2; }
+.ch-company { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.15rem; color: #000; line-height: 1.1; }
+.ch-address { font-size: 0.85rem; margin-top: 4px; color: #000; }
+.ch-phone-cell { text-align: right; padding: 8px 12px; font-size: 0.88rem; line-height: 1.7; font-weight: 600; color: #000; }
+.ch-tax-bar { display: flex; justify-content: space-between; align-items: center; border: 1px solid #000; border-top: 0; padding: 4px 12px; font-size: 0.85rem; font-weight: 700; color: #000; background: #faf8f8; }
 .ch-lh-footer { margin-top: 10px; }
 
-.ch-to-band { border: 1.5px solid #000; border-top: 0; padding: 8px 14px 12px; }
+.ch-to-band { border: 1px solid #000; border-top: 0; padding: 6px 12px 10px; }
 .ch-to-heading { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-.ch-to-label { font-weight: 700; font-size: 1.08rem; color: #000; }
-.ch-doc-title { font-family: Arial, Helvetica, sans-serif; font-size: 1.3rem; font-weight: 700; text-decoration: underline; text-align: center; margin: 0; color: #000; }
-.ch-meta-grid { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-top: 14px; }
-.ch-customer { font-size: 1.12rem; line-height: 1.48; color: #000; }
+.ch-to-label { font-weight: 600; font-size: 1rem; color: #000; }
+.ch-doc-title { font-family: Arial, Helvetica, sans-serif; font-size: 1.15rem; font-weight: 700; text-decoration: underline; text-align: center; margin: 0; color: #000; }
+.ch-meta-grid { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-top: 12px; }
+.ch-customer { font-size: 1.05rem; line-height: 1.45; color: #000; }
 .ch-cust-name { font-weight: 700; }
-.ch-sno-table { border-collapse: collapse; width: auto; font-size: 1.1rem; color: #000; }
-.ch-sno-table td { border: 0; padding: 3px 6px; background: transparent; color: #000; }
-.ch-vehicle-line { text-align: center; font-weight: 700; font-size: 1.16rem; margin-top: 14px; letter-spacing: 0.4px; color: #000; }
+.ch-sno-table { border-collapse: collapse; width: auto; font-size: 1.02rem; color: #000; }
+.ch-sno-table td { border: 0; padding: 2px 6px; background: transparent; color: #000; }
+.ch-vehicle-line { text-align: center; font-weight: 700; font-size: 1.05rem; margin-top: 12px; letter-spacing: 0.3px; color: #000; }
 
-.ch-route-box { flex: 1; display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid #000; border-top: 0; padding: 30px 14px 10px; min-height: 118mm; }
-.ch-stops { text-align: center; margin: 14px 0 auto; }
-.ch-stop-name { font-size: 1.42rem; font-weight: 700; color: #000; }
-.ch-stop-sep { font-size: 1.15rem; font-weight: 600; margin: 5px 0; color: #000; }
-.ch-breakdown { margin: 22px auto 14px; width: min(470px, 100%); border-top: 1.5px dashed #111; padding-top: 12px; display: flex; flex-direction: column; gap: 5px; font-size: 1.02rem; color: #000; font-weight: 600; }
+.ch-route-box { flex: 1; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #000; border-top: 0; padding: 28px 14px 8px; min-height: 120mm; }
+.ch-stops { text-align: center; margin: 12px 0 auto; }
+.ch-stop-name { font-size: 1.25rem; font-weight: 700; color: #000; }
+.ch-stop-sep { font-size: 1.05rem; margin: 4px 0; color: #000; }
+.ch-breakdown { margin: 20px auto 12px; width: min(440px, 100%); border-top: 1px dashed #222; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: #000; }
 .ch-breakdown > div { display: flex; justify-content: space-between; gap: 12px; }
-.ch-payment-label { text-align: right; font-weight: 700; font-size: 1.08rem; letter-spacing: 0.3px; padding-top: 12px; color: #000; }
+.ch-payment-label { text-align: right; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.3px; padding-top: 12px; color: #000; }
 
-.ch-amount-box { border: 1.5px solid #000; border-top: 0; padding: 20px 16px 28px; text-align: right; background: #f8f8f8; }
-.ch-amount { font-size: 1.55rem; font-weight: 700; text-decoration: underline; color: #000; }
+.ch-amount-box { border: 1px solid #000; border-top: 0; padding: 18px 16px 26px; text-align: right; }
+.ch-amount { font-size: 1.35rem; font-weight: 700; text-decoration: underline; color: #000; }
 
-.ch-sign-box { border: 1.5px solid #000; border-top: 0; padding: 14px 18px 18px; text-align: right; color: #000; }
-.ch-for { font-size: 1.08rem; font-weight: 600; }
-.ch-for-name { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.38rem; color: #000; }
-.ch-sign-space { height: 54px; }
-.ch-sign-label { font-size: 1.06rem; font-weight: 700; padding-right: 18px; }
+.ch-sign-box { border: 1px solid #000; border-top: 0; padding: 12px 18px 16px; text-align: right; color: #000; }
+.ch-for { font-size: 1rem; }
+.ch-for-name { font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.25rem; color: #000; }
+.ch-sign-space { height: 52px; }
+.ch-sign-label { font-size: 0.98rem; padding-right: 18px; }
 
 /* Consolidated Bill (matches public/images/taxInvoice.png) */
-.inv-top-grid { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; font-size: 1.08rem; line-height: 1.48; color: #000; }
-.inv-meta { min-width: 186px; line-height: 1.65; color: #000; font-weight: 600; }
-.inv-bill-title { font-family: Arial, Helvetica, sans-serif; font-size: 1.28rem; font-weight: 700; text-align: center; margin: 16px 0 10px; color: #000; letter-spacing: 0.5px; }
-.inv-table { width: 100%; border-collapse: collapse; font-size: 1.04rem; color: #000; }
-.inv-table th, .inv-table td { border: 1.5px solid #000; padding: 7px 10px; background: #fff; color: #000; }
-.inv-table thead th { position: static; min-width: 0; text-align: center; font-weight: 700; background: #f2f2f2; }
-.inv-table .inv-banner { font-size: 1.12rem; padding: 7px; background: #ececec; }
-.inv-table .inv-subbanner { font-size: 1.06rem; padding: 6px; background: #f5f5f5; }
-.inv-table tfoot td { background: #f2f2f2; font-size: 1.08rem; }
+.inv-top-grid { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; font-size: 0.98rem; line-height: 1.4; color: #000; }
+.inv-meta { min-width: 170px; line-height: 1.6; color: #000; }
+.inv-bill-title { font-family: Arial, Helvetica, sans-serif; font-size: 1.08rem; font-weight: 700; text-align: center; margin: 14px 0 8px; color: #000; }
+.inv-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; color: #000; }
+.inv-table th, .inv-table td { border: 1px solid #000; padding: 4px 8px; background: #fff; color: #000; }
+.inv-table thead th { position: static; min-width: 0; text-align: center; font-weight: 700; }
+.inv-table .inv-banner { font-size: 0.98rem; padding: 5px; }
+.inv-table .inv-subbanner { font-size: 0.94rem; padding: 5px; }
 .inv-table .center { text-align: center; }
-.inv-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.inv-table .col-sno { width: 11%; }
+.inv-table .num { text-align: right; }
+.inv-table .col-sno { width: 10%; }
 .inv-table .col-date { width: 25%; }
 .inv-table .col-challan { width: 35%; }
-.inv-table .col-amt { width: 29%; }
-.inv-words { margin-top: 16px; font-weight: 700; font-size: 1.06rem; color: #000; }
-.inv-rcm { margin-top: 12px; font-size: 1.02rem; font-weight: 600; color: #000; }
-.inv-thanks { margin-top: 22px; text-align: center; font-size: 1.04rem; color: #000; }
-.inv-sign { margin-top: 20px; text-align: right; color: #000; }
-.inv-for { font-size: 1.04rem; }
-.inv-sign-space { height: 52px; }
-.inv-sign-label { font-size: 1.04rem; font-weight: 700; padding-right: 12px; }
+.inv-table .col-amt { width: 30%; }
+.inv-words { margin-top: 14px; font-weight: 700; font-size: 0.95rem; color: #000; }
+.inv-rcm { margin-top: 12px; font-size: 0.92rem; color: #000; }
+.inv-thanks { margin-top: 20px; text-align: center; font-size: 0.95rem; color: #000; }
+.inv-sign { margin-top: 18px; text-align: right; color: #000; }
+.inv-for { font-size: 0.95rem; }
+.inv-sign-space { height: 50px; }
+.inv-sign-label { font-size: 0.95rem; padding-right: 12px; }
 
 /* Mobile-friendly print toolbar & document preview (PDF export & Print stay full A4) */
 @media screen and (max-width: 760px) {
