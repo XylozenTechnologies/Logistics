@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fmtDotDate } from '../billing';
 import { ScmLogo } from '../components/Letterhead';
+import { shareElementAsPdf } from '../lib/sharePdf';
 import { money } from '../rates';
 import { useStore } from '../store';
 
@@ -9,6 +10,9 @@ export default function ChallanPrint() {
   const { id } = useParams();
   const { data } = useStore();
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [shareNote, setShareNote] = useState('');
+  const sheetRef = useRef<HTMLElement>(null);
 
   const trip = data.trips.find((t) => t.id === id);
   if (!trip) {
@@ -30,25 +34,26 @@ export default function ChallanPrint() {
   const vehicleTitle = vehicle ? `${vehicle.make} ${vehicle.model}`.toUpperCase() : 'VEHICLE';
   const b = trip.breakdown;
 
-  const waLines = [
-    `*${company.name} — Trip Challan*`,
-    `S. No.: ${trip.challanNo}`,
-    `Date: ${fmtDotDate(trip.date)}`,
-    `Customer: ${customer?.name ?? 'Customer'}`,
-    `Vehicle: ${vehicleTitle}`,
-    `Route: ${trip.stops.join(' → ')}`,
-  ];
-  if (showBreakdown) {
-    waLines.push(`Base rate: ${money(b.baseRate)}`);
-    if (b.mode === 'km' || b.mode === 'both') {
-      waLines.push(`Distance: ${b.actualKm} km (extra ${b.extraKm} km: ${money(b.extraKmCharge)})`);
+  const handleSharePdf = async () => {
+    if (!sheetRef.current || sharing) return;
+    setSharing(true);
+    setShareNote('');
+    try {
+      const result = await shareElementAsPdf(
+        sheetRef.current,
+        `Trip-Challan-${trip.challanNo}.pdf`,
+        `Trip Challan ${trip.challanNo}`,
+        `${company.name} — Trip Challan ${trip.challanNo} (Rs.${formattedTotal})`,
+      );
+      if (result === 'downloaded') {
+        setShareNote('PDF downloaded. Attach it in WhatsApp Web.');
+      }
+    } catch {
+      setShareNote('Could not generate PDF. Try Print / Save PDF.');
+    } finally {
+      setSharing(false);
     }
-    if (b.mode === 'hourly' || b.mode === 'both') {
-      waLines.push(`Duration: ${b.actualHours} hr (extra ${b.extraHours} hr: ${money(b.extraHourCharge)})`);
-    }
-  }
-  waLines.push(`*Amount: Rs.${formattedTotal}*`);
-  const waHref = `https://wa.me/?text=${encodeURIComponent(waLines.join('\n'))}`;
+  };
 
   return (
     <div className="print-page-wrap">
@@ -63,16 +68,17 @@ export default function ChallanPrint() {
           Show charge breakdown
         </label>
         <div className="row">
-          <a className="button" target="_blank" rel="noreferrer" href={waHref}>
-            Share on WhatsApp
-          </a>
+          <button type="button" disabled={sharing} onClick={handleSharePdf}>
+            {sharing ? 'Preparing PDF…' : 'Share PDF'}
+          </button>
           <button type="button" className="primary" onClick={() => window.print()}>
             Print / Save PDF
           </button>
         </div>
+        {shareNote && <p className="muted" role="status" style={{ width: '100%' }}>{shareNote}</p>}
       </div>
 
-      <article className="doc-sheet challan-sheet">
+      <article ref={sheetRef} className="doc-sheet challan-sheet">
         <header className="ch-header">
           <div className="ch-logo-cell">
             <ScmLogo size={92} />
