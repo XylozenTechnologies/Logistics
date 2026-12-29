@@ -1,3 +1,5 @@
+import type { CompanyProfile, Customer, Invoice, PricingRule, Trip } from './billing';
+
 export type Basis = 'trip' | 'kg' | 'tonne' | 'slab';
 export const BASIS_LABEL: Record<Basis, string> = { trip: 'Per trip', kg: 'Per kg', tonne: 'Per tonne', slab: 'Load slab' };
 
@@ -17,7 +19,18 @@ export interface Rate {
   active: boolean;
   note: string;
 }
-export interface Data { version: 1; sample: boolean; routes: Route[]; vehicles: Vehicle[]; rates: Rate[] }
+export interface Data {
+  version: 1;
+  sample: boolean;
+  routes: Route[];
+  vehicles: Vehicle[];
+  rates: Rate[];
+  company: CompanyProfile;
+  customers: Customer[];
+  pricingRules: PricingRule[];
+  trips: Trip[];
+  invoices: Invoice[];
+}
 
 const pad = (n: number) => String(n).padStart(2, '0');
 export const today = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
